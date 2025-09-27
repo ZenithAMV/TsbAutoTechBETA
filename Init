@@ -1,0 +1,1203 @@
+for i, des in pairs(game:GetDescendants()) do
+	if des:IsA("ParticleEmitter") then
+		des:Destroy()
+	end
+end
+
+game.DescendantAdded:Connect(function(des)
+	if des:IsA("ParticleEmitter") then
+		des:Destroy()
+	end
+end)
+
+local debugMode = true
+
+local f = Instance.new("Folder")
+f.Name = "Direction"
+f.Parent = workspace
+
+local t = Instance.new("Folder")
+t.Name = "Twisted"
+t.Parent = f
+
+local l = Instance.new("Folder")
+l.Name = "Lethal"
+l.Parent = f
+
+local up = Instance.new("Folder")
+up.Name = "Uppercut"
+up.Parent = f
+
+function createDirPart(parent : Folder?)
+	local randomColor = Color3.fromRGB(math.random(0, 255), math.random(0, 255), math.random(0, 255))
+
+	local part = Instance.new("Part")
+	
+	part.Size = Vector3.new(1, 1, 1)
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.CastShadow = false
+	
+	part.Material = Enum.Material.Neon
+	
+	part.Parent = parent
+
+	for index, p in pairs(part.Parent:GetChildren()) do
+		if p:IsA("Part") then
+			part.Name = index
+		end
+	end
+	
+	part.Color = randomColor
+	
+	if debugMode then
+		part.Transparency = 0.7
+	else
+		part.Transparency = 1
+	end
+	
+	game.Debris:AddItem(part,0.8)
+
+	return part
+end
+
+function AutoTechGUI()
+	local G1L = {};
+
+	-- StarterGui.AutoTech
+	G1L["1"] = Instance.new("ScreenGui", game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"));
+	G1L["1"]["IgnoreGuiInset"] = true;
+	G1L["1"]["ResetOnSpawn"] = false;
+	G1L["1"]["ScreenInsets"] = Enum.ScreenInsets.DeviceSafeInsets;
+	G1L["1"]["Name"] = [[AutoTech]];
+	G1L["1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+
+	-- StarterGui.AutoTech.Father
+	G1L["2"] = Instance.new("Frame", G1L["1"]);
+	G1L["2"]["BorderSizePixel"] = 0;
+	G1L["2"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+	G1L["2"]["AnchorPoint"] = Vector2.new(0.5, 1);
+	G1L["2"]["Size"] = UDim2.new(0, 568, 0, 304);
+	G1L["2"]["Position"] = UDim2.new(0.5, 0, 0.68, 0);
+	G1L["2"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["2"]["Name"] = [[Father]];
+	G1L["2"]["BackgroundTransparency"] = 1;
+
+
+	-- StarterGui.AutoTech.Father.Soon
+	G1L["3"] = Instance.new("TextLabel", G1L["2"]);
+	G1L["3"]["TextWrapped"] = true;
+	G1L["3"]["TextStrokeTransparency"] = 0;
+	G1L["3"]["BorderSizePixel"] = 0;
+	G1L["3"]["TextSize"] = 14;
+	G1L["3"]["TextScaled"] = true;
+	G1L["3"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+	G1L["3"]["FontFace"] = Font.new([[rbxassetid://11322590111]], Enum.FontWeight.Bold, Enum.FontStyle.Italic);
+	G1L["3"]["TextColor3"] = Color3.fromRGB(140, 152, 255);
+	G1L["3"]["BackgroundTransparency"] = 1;
+	G1L["3"]["Size"] = UDim2.new(0, 125, 0, 38);
+	G1L["3"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["3"]["Text"] = [[More Soon :)]];
+	G1L["3"]["Name"] = [[Soon]];
+	G1L["3"]["Position"] = UDim2.new(0.74032, 0, 0.99671, 0);
+
+
+	-- StarterGui.AutoTech.Father.Soon.UIGradient
+	G1L["4"] = Instance.new("UIGradient", G1L["3"]);
+	G1L["4"]["Rotation"] = 90;
+	G1L["4"]["Offset"] = Vector2.new(0, 0.2);
+	G1L["4"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)),ColorSequenceKeypoint.new(1.000, Color3.fromRGB(135, 135, 135))};
+
+
+	-- StarterGui.AutoTech.Father.Slashes
+	G1L["5"] = Instance.new("Folder", G1L["2"]);
+	G1L["5"]["Name"] = [[Slashes]];
+
+
+	-- StarterGui.AutoTech.Father.Main
+	G1L["6"] = Instance.new("Folder", G1L["2"]);
+	G1L["6"]["Name"] = [[Main]];
+
+
+	-- StarterGui.AutoTech.Father.Main.Title
+	G1L["7"] = Instance.new("ImageLabel", G1L["6"]);
+	G1L["7"]["BorderSizePixel"] = 0;
+	G1L["7"]["ScaleType"] = Enum.ScaleType.Tile;
+	G1L["7"]["BackgroundColor3"] = Color3.fromRGB(7, 82, 201);
+	-- [ERROR] cannot convert ImageContent, please report to "https://github.com/uniquadev/GuiToLuaConverter/issues"
+	G1L["7"]["AnchorPoint"] = Vector2.new(0.5, 1);
+	G1L["7"]["Image"] = [[rbxassetid://14780322185]];
+	G1L["7"]["TileSize"] = UDim2.new(0.5, 0, 0.5, 0);
+	G1L["7"]["Size"] = UDim2.new(0, 200, 0, 43);
+	G1L["7"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["7"]["BackgroundTransparency"] = 1;
+	G1L["7"]["Name"] = [[Title]];
+	G1L["7"]["Position"] = UDim2.new(0.5, 0, 0.14072, 0);
+
+
+	-- StarterGui.AutoTech.Father.Main.Title.Text
+	G1L["8"] = Instance.new("TextLabel", G1L["7"]);
+	G1L["8"]["TextStrokeTransparency"] = 0;
+	G1L["8"]["BorderSizePixel"] = 0;
+	G1L["8"]["TextSize"] = 14;
+	G1L["8"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+	G1L["8"]["FontFace"] = Font.new([[rbxasset://fonts/families/Balthazar.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+	G1L["8"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+	G1L["8"]["BackgroundTransparency"] = 1;
+	G1L["8"]["RichText"] = true;
+	G1L["8"]["Size"] = UDim2.new(1, 0, 1, 0);
+	G1L["8"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["8"]["Text"] = [[ZENITHAMV_ TSB AUTO TECH]];
+	G1L["8"]["Name"] = [[Text]];
+
+
+	-- StarterGui.AutoTech.Father.Main.Title.Text.UIGradient
+	G1L["9"] = Instance.new("UIGradient", G1L["8"]);
+	G1L["9"]["Rotation"] = 270;
+	G1L["9"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 154, 103)),ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 34))};
+
+
+	-- StarterGui.AutoTech.Father.Main.Title.UICorner
+	G1L["a"] = Instance.new("UICorner", G1L["7"]);
+
+
+
+	-- StarterGui.AutoTech.Father.Main.Title.UIStroke
+	G1L["b"] = Instance.new("UIStroke", G1L["7"]);
+	G1L["b"]["Transparency"] = 0.7;
+	G1L["b"]["Thickness"] = 1.5;
+
+
+	-- StarterGui.AutoTech.Father.Main.Close
+	G1L["c"] = Instance.new("ImageButton", G1L["6"]);
+	G1L["c"]["BorderSizePixel"] = 0;
+	G1L["c"]["ScaleType"] = Enum.ScaleType.Fit;
+	-- [ERROR] cannot convert ImageContent, please report to "https://github.com/uniquadev/GuiToLuaConverter/issues"
+	G1L["c"]["BackgroundColor3"] = Color3.fromRGB(10, 199, 47);
+	G1L["c"]["Selectable"] = false;
+	G1L["c"]["ZIndex"] = 7;
+	G1L["c"]["AnchorPoint"] = Vector2.new(0.5, 0.5);
+	G1L["c"]["Image"] = [[rbxassetid://128381833504586]];
+	G1L["c"]["Size"] = UDim2.new(0, 42, 0, 42);
+	G1L["c"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["c"]["Name"] = [[Close]];
+	G1L["c"]["Position"] = UDim2.new(0.90845, 0, 0.23283, 0);
+
+
+	-- StarterGui.AutoTech.Father.Main.Close.UICorner
+	G1L["d"] = Instance.new("UICorner", G1L["c"]);
+	G1L["d"]["CornerRadius"] = UDim.new(1, 0);
+
+
+	-- StarterGui.AutoTech.Father.Main.Close.C
+	G1L["e"] = Instance.new("UIStroke", G1L["c"]);
+	G1L["e"]["Transparency"] = 0.2;
+	G1L["e"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+	G1L["e"]["Name"] = [[C]];
+	G1L["e"]["Thickness"] = 1.5;
+	G1L["e"]["Color"] = Color3.fromRGB(67, 140, 22);
+
+
+	-- StarterGui.AutoTech.Father.Main.Camera
+	G1L["f"] = Instance.new("TextLabel", G1L["6"]);
+	G1L["f"]["TextWrapped"] = true;
+	G1L["f"]["ZIndex"] = 7;
+	G1L["f"]["BorderSizePixel"] = 0;
+	G1L["f"]["TextScaled"] = true;
+	G1L["f"]["BackgroundColor3"] = Color3.fromRGB(201, 2, 5);
+	G1L["f"]["FontFace"] = Font.new([[rbxassetid://12187375716]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+	G1L["f"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["f"]["BackgroundTransparency"] = 1;
+	G1L["f"]["AnchorPoint"] = Vector2.new(0.5, 1);
+	G1L["f"]["Size"] = UDim2.new(0, 144, 0, 43);
+	G1L["f"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["f"]["Text"] = [[THIS SCRIPT DOES NOT MANIPULATE THE PLAYER'S CAMERA.]];
+	G1L["f"]["Name"] = [[Camera]];
+	G1L["f"]["Position"] = UDim2.new(0.83231, 0, 0.14072, 0);
+
+
+	-- StarterGui.AutoTech.Father.Main.Holder
+	G1L["10"] = Instance.new("ImageLabel", G1L["6"]);
+	G1L["10"]["ZIndex"] = 3;
+	G1L["10"]["BorderSizePixel"] = 0;
+	G1L["10"]["BackgroundColor3"] = Color3.fromRGB(7, 82, 201);
+	-- [ERROR] cannot convert ImageContent, please report to "https://github.com/uniquadev/GuiToLuaConverter/issues"
+	G1L["10"]["AnchorPoint"] = Vector2.new(0.5, 0.5);
+	G1L["10"]["Image"] = [[rbxassetid://6310745864]];
+	G1L["10"]["Size"] = UDim2.new(0, 523, 0, 261);
+	G1L["10"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["10"]["BackgroundTransparency"] = 1;
+	G1L["10"]["Name"] = [[Holder]];
+	G1L["10"]["Position"] = UDim2.new(0.5, 0, 0.57, 0);
+
+
+	-- StarterGui.AutoTech.Father.Main.Holder.UIListLayout
+	G1L["11"] = Instance.new("UIListLayout", G1L["10"]);
+	G1L["11"]["HorizontalAlignment"] = Enum.HorizontalAlignment.Center;
+	G1L["11"]["Padding"] = UDim.new(0, 10);
+	G1L["11"]["VerticalAlignment"] = Enum.VerticalAlignment.Center;
+	G1L["11"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
+
+
+	-- StarterGui.AutoTech.Father.Main.Holder.UIGradient
+	G1L["12"] = Instance.new("UIGradient", G1L["10"]);
+	G1L["12"]["Rotation"] = 60;
+	G1L["12"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)),ColorSequenceKeypoint.new(1.000, Color3.fromRGB(135, 135, 135))};
+
+
+	-- StarterGui.AutoTech.Father.Main.Holder.UICorner
+	G1L["13"] = Instance.new("UICorner", G1L["10"]);
+
+
+
+	-- StarterGui.AutoTech.Father.Main.Holder.UIStroke
+	G1L["14"] = Instance.new("UIStroke", G1L["10"]);
+	G1L["14"]["Transparency"] = 0.7;
+	G1L["14"]["Thickness"] = 1.5;
+
+
+	-- StarterGui.AutoTech.Father.Main.Reminder
+	G1L["15"] = Instance.new("TextLabel", G1L["6"]);
+	G1L["15"]["TextWrapped"] = true;
+	G1L["15"]["ZIndex"] = 7;
+	G1L["15"]["BorderSizePixel"] = 0;
+	G1L["15"]["TextScaled"] = true;
+	G1L["15"]["BackgroundColor3"] = Color3.fromRGB(201, 2, 5);
+	G1L["15"]["FontFace"] = Font.new([[rbxassetid://12187375716]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+	G1L["15"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["15"]["BackgroundTransparency"] = 1;
+	G1L["15"]["AnchorPoint"] = Vector2.new(0.5, 1);
+	G1L["15"]["Size"] = UDim2.new(0, 144, 0, 43);
+	G1L["15"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["15"]["Text"] = [[Click On P To Open The GUI After Closing It]];
+	G1L["15"]["Name"] = [[Reminder]];
+	G1L["15"]["Position"] = UDim2.new(0.16505, 0, 0.14072, 0);
+
+
+	-- StarterGui.AutoTech.Father.Notifs
+	G1L["16"] = Instance.new("Folder", G1L["2"]);
+	G1L["16"]["Name"] = [[Notifs]];
+
+
+	-- StarterGui.AutoTech.Config
+	G1L["17"] = Instance.new("Configuration", G1L["1"]);
+	G1L["17"]["Name"] = [[Config]];
+	-- Attributes
+	G1L["17"]:SetAttribute([[SlashID]], 15788309952);
+
+
+	-- StarterGui.AutoTech.Config.Notif
+	G1L["18"] = Instance.new("TextLabel", G1L["17"]);
+	G1L["18"]["TextWrapped"] = true;
+	G1L["18"]["TextStrokeTransparency"] = 0;
+	G1L["18"]["ZIndex"] = 10;
+	G1L["18"]["BorderSizePixel"] = 0;
+	G1L["18"]["TextSize"] = 14;
+	G1L["18"]["TextScaled"] = true;
+	G1L["18"]["BackgroundColor3"] = Color3.fromRGB(142, 0, 3);
+	G1L["18"]["FontFace"] = Font.new([[rbxasset://fonts/families/IndieFlower.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+	G1L["18"]["TextColor3"] = Color3.fromRGB(255, 0, 5);
+	G1L["18"]["BackgroundTransparency"] = 1;
+	G1L["18"]["AnchorPoint"] = Vector2.new(0.5, 0);
+	G1L["18"]["Size"] = UDim2.new(0, 279, 0, 50);
+	G1L["18"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["18"]["Text"] = [[THE nil KEY IS ALREADY BEING USED]];
+	G1L["18"]["Name"] = [[Notif]];
+	G1L["18"]["Position"] = UDim2.new(0.50616, 0, 1.11863, 0);
+
+
+	-- StarterGui.AutoTech.Config.Tech
+	G1L["19"] = Instance.new("ImageLabel", G1L["17"]);
+	G1L["19"]["BorderSizePixel"] = 0;
+	G1L["19"]["BackgroundColor3"] = Color3.fromRGB(89, 89, 89);
+	-- [ERROR] cannot convert ImageContent, please report to "https://github.com/uniquadev/GuiToLuaConverter/issues"
+	G1L["19"]["AnchorPoint"] = Vector2.new(0.5, 0);
+	G1L["19"]["Image"] = [[rbxassetid://116336124937969]];
+	G1L["19"]["Size"] = UDim2.new(0, 271, 0, 59);
+	G1L["19"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["19"]["BackgroundTransparency"] = 1;
+	G1L["19"]["Name"] = [[Tech]];
+	G1L["19"]["Position"] = UDim2.new(0.52868, 0, 0.38697, 0);
+
+
+	-- StarterGui.AutoTech.Config.Tech.UICorner
+	G1L["1a"] = Instance.new("UICorner", G1L["19"]);
+	G1L["1a"]["CornerRadius"] = UDim.new(0, 20);
+
+
+	-- StarterGui.AutoTech.Config.Tech.TechName
+	G1L["1b"] = Instance.new("TextLabel", G1L["19"]);
+	G1L["1b"]["TextWrapped"] = true;
+	G1L["1b"]["TextStrokeTransparency"] = 0.5;
+	G1L["1b"]["BorderSizePixel"] = 0;
+	G1L["1b"]["TextSize"] = 32;
+	G1L["1b"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+	G1L["1b"]["FontFace"] = Font.new([[rbxasset://fonts/families/Guru.json]], Enum.FontWeight.Regular, Enum.FontStyle.Italic);
+	G1L["1b"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+	G1L["1b"]["BackgroundTransparency"] = 1;
+	G1L["1b"]["Size"] = UDim2.new(0, 167, 0, 42);
+	G1L["1b"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["1b"]["Text"] = [[Tech Name]];
+	G1L["1b"]["Name"] = [[TechName]];
+	G1L["1b"]["Position"] = UDim2.new(0.04905, 0, 0.13536, 0);
+
+
+	-- StarterGui.AutoTech.Config.Tech.TechName.UIGradient
+	G1L["1c"] = Instance.new("UIGradient", G1L["1b"]);
+	G1L["1c"]["Rotation"] = 270;
+	G1L["1c"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(35, 250, 96)),ColorSequenceKeypoint.new(1.000, Color3.fromRGB(25, 132, 60))};
+
+
+	-- StarterGui.AutoTech.Config.Tech.TechName.Key
+	G1L["1d"] = Instance.new("TextBox", G1L["1b"]);
+	G1L["1d"]["CursorPosition"] = -1;
+	G1L["1d"]["Active"] = false;
+	G1L["1d"]["TextStrokeTransparency"] = 0;
+	G1L["1d"]["Name"] = [[Key]];
+	G1L["1d"]["PlaceholderColor3"] = Color3.fromRGB(255, 255, 255);
+	G1L["1d"]["BorderSizePixel"] = 0;
+	G1L["1d"]["TextWrapped"] = true;
+	G1L["1d"]["TextSize"] = 25;
+	G1L["1d"]["TextColor3"] = Color3.fromRGB(11, 248, 240);
+	G1L["1d"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+	G1L["1d"]["FontFace"] = Font.new([[rbxasset://fonts/families/Merriweather.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+	G1L["1d"]["Selectable"] = false;
+	G1L["1d"]["PlaceholderText"] = [[...]];
+	G1L["1d"]["Size"] = UDim2.new(0, 58, 0, 42);
+	G1L["1d"]["Position"] = UDim2.new(1.03605, 0, 0, 0);
+	G1L["1d"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["1d"]["Text"] = [[]];
+	G1L["1d"]["BackgroundTransparency"] = 1;
+
+
+	-- StarterGui.AutoTech.Config.Tech.TechName.Key.UIGradient
+	G1L["1e"] = Instance.new("UIGradient", G1L["1d"]);
+	G1L["1e"]["Rotation"] = 45;
+	G1L["1e"]["Offset"] = Vector2.new(0.3, 0);
+	G1L["1e"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(250, 250, 250)),ColorSequenceKeypoint.new(1.000, Color3.fromRGB(36, 24, 107))};
+
+
+	-- StarterGui.AutoTech.Config.Tech.TechName.Edit
+	G1L["1f"] = Instance.new("TextButton", G1L["1b"]);
+	G1L["1f"]["TextWrapped"] = true;
+	G1L["1f"]["Active"] = false;
+	G1L["1f"]["TextStrokeTransparency"] = 0;
+	G1L["1f"]["BorderSizePixel"] = 0;
+	G1L["1f"]["TextSize"] = 14;
+	G1L["1f"]["TextScaled"] = true;
+	G1L["1f"]["TextColor3"] = Color3.fromRGB(248, 0, 5);
+	G1L["1f"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+	G1L["1f"]["FontFace"] = Font.new([[rbxasset://fonts/families/JosefinSans.json]], Enum.FontWeight.Regular, Enum.FontStyle.Italic);
+	G1L["1f"]["Selectable"] = false;
+	G1L["1f"]["BackgroundTransparency"] = 1;
+	G1L["1f"]["Size"] = UDim2.new(0, 47, 0, 42);
+	G1L["1f"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["1f"]["Text"] = [[EDIT]];
+	G1L["1f"]["Name"] = [[Edit]];
+	G1L["1f"]["Position"] = UDim2.new(1.54192, 0, 0, 0);
+
+
+	-- StarterGui.AutoTech.Config.Tech.TechName.Edit.UIGradient
+	G1L["20"] = Instance.new("UIGradient", G1L["1f"]);
+	G1L["20"]["Rotation"] = 45;
+	G1L["20"]["Offset"] = Vector2.new(0.3, 0);
+	G1L["20"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(250, 250, 250)),ColorSequenceKeypoint.new(1.000, Color3.fromRGB(36, 24, 107))};
+
+
+	-- StarterGui.AutoTech.Config.Tech.Key
+	G1L["21"] = Instance.new("StringValue", G1L["19"]);
+	G1L["21"]["Name"] = [[Key]];
+
+
+	-- StarterGui.AutoTech.Config.Slash
+	G1L["22"] = Instance.new("Sound", G1L["17"]);
+	G1L["22"]["RollOffMode"] = Enum.RollOffMode.InverseTapered;
+	G1L["22"]["Name"] = [[Slash]];
+	G1L["22"]["SoundId"] = [[rbxassetid://935843979]];
+
+
+	-- StarterGui.AutoTech.Config.Talk
+	G1L["23"] = Instance.new("Sound", G1L["17"]);
+	G1L["23"]["RollOffMode"] = Enum.RollOffMode.InverseTapered;
+	G1L["23"]["Name"] = [[Talk]];
+	G1L["23"]["SoundId"] = [[rbxassetid://358280695]];
+
+
+	-- StarterGui.AutoTech.Config.Error
+	G1L["24"] = Instance.new("Sound", G1L["17"]);
+	G1L["24"]["RollOffMode"] = Enum.RollOffMode.InverseTapered;
+	G1L["24"]["Name"] = [[Error]];
+	G1L["24"]["SoundId"] = [[rbxassetid://9066167010]];
+
+
+	-- StarterGui.AutoTech.Config.SlashImage
+	G1L["25"] = Instance.new("ImageLabel", G1L["17"]);
+	G1L["25"]["ZIndex"] = 20;
+	G1L["25"]["BorderSizePixel"] = 0;
+	G1L["25"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+	-- [ERROR] cannot convert ImageContent, please report to "https://github.com/uniquadev/GuiToLuaConverter/issues"
+	G1L["25"]["AnchorPoint"] = Vector2.new(0.5, 0.5);
+	G1L["25"]["Image"] = [[rbxassetid://15788309933]];
+	G1L["25"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G1L["25"]["BackgroundTransparency"] = 1;
+	G1L["25"]["Name"] = [[SlashImage]];
+	G1L["25"]["Position"] = UDim2.new(0.5, 0, 0.5, 0);
+
+	return G1L["1"]
+end
+
+function Purple()
+	local G2L = {};
+
+	-- StarterGui.Temp
+	G2L["1"] = Instance.new("ScreenGui", game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"));
+	G2L["1"]["IgnoreGuiInset"] = true;
+	G2L["1"]["DisplayOrder"] = 1;
+	G2L["1"]["ScreenInsets"] = Enum.ScreenInsets.DeviceSafeInsets;
+	G2L["1"]["Name"] = [[Temp]];
+	G2L["1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+	G2L["1"]["ResetOnSpawn"] = false;
+
+
+	-- StarterGui.Temp.Welcome
+	G2L["2"] = Instance.new("TextLabel", G2L["1"]);
+	G2L["2"]["TextWrapped"] = true;
+	G2L["2"]["ZIndex"] = 1290371238;
+	G2L["2"]["BorderSizePixel"] = 0;
+	G2L["2"]["TextSize"] = 18;
+	G2L["2"]["TextTransparency"] = 1;
+	G2L["2"]["BackgroundColor3"] = Color3.fromRGB(77, 46, 100);
+	G2L["2"]["FontFace"] = Font.new([[rbxasset://fonts/families/Ubuntu.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+	G2L["2"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+	G2L["2"]["AnchorPoint"] = Vector2.new(0, 0.5);
+	G2L["2"]["Size"] = UDim2.new(0, 50, 0, 50);
+	G2L["2"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+	G2L["2"]["Text"] = [[nil]];
+	G2L["2"]["Name"] = [[Welcome]];
+	G2L["2"]["Position"] = UDim2.new(0.483, 0, 1.5, 0);
+
+
+	-- StarterGui.Temp.Welcome.UICorner
+	G2L["3"] = Instance.new("UICorner", G2L["2"]);
+	G2L["3"]["CornerRadius"] = UDim.new(0, 13);
+
+
+	-- StarterGui.Temp.Welcome.UIStroke
+	G2L["4"] = Instance.new("UIStroke", G2L["2"]);
+	G2L["4"]["Transparency"] = 0.5;
+	G2L["4"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+	G2L["4"]["Thickness"] = 1.5;
+
+	return G2L["1"]
+end
+
+AutoTechGUI()
+Purple()
+
+local player = game.Players.LocalPlayer
+local char = player.Character
+
+local newMan
+
+player.CharacterAdded:Connect(function(newChar)
+    char = NewChar
+    newMan = NewChar
+end)
+
+char.ChildAdded:Connect(function(child)
+	if child.Name == "Ragdoll" or child.Name == "RagdollSim" then
+		if LockOn then
+			ToggleLockOn(false)
+		end
+	end
+end)
+
+char.ChildRemoved:Connect(function(child)
+	if child.Name == "Ragdoll" or child.Name == "RagdollSim" then
+		if LockOn then
+			ToggleLockOn(true)
+		end
+	end
+end)
+
+if newMan then
+    newMan.ChildAdded:Connect(function(child)
+	    if child.Name == "Ragdoll" or child.Name == "RagdollSim" then
+	    	if LockOn then
+			    ToggleLockOn(false)
+	    	end
+	    end
+    end)
+
+    newMan.ChildRemoved:Connect(function(child)
+	    if child.Name == "Ragdoll" or child.Name == "RagdollSim" then
+		    if LockOn then
+		    	ToggleLockOn(true)
+	    	end
+	    end
+    end)
+end
+
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local GUI = player.PlayerGui.AutoTech
+local Father = GUI.Father
+local Config = GUI.Config
+
+local lockOn = false
+
+game:GetService("ContentProvider"):PreloadAsync({Father})
+
+local Open = false
+
+local CurrentTarget = Instance.new("StringValue")
+CurrentTarget.Parent = player
+CurrentTarget.Name = "Target"
+CurrentTarget.Value = "NoOne"
+
+local CloseButton = Father.Main.Close
+
+local welcomeText = "Welcome To My TSB Auto Tech Script!"
+
+local Camera = workspace.CurrentCamera
+
+local n
+
+function makePartLookAt(sourcePart, targetPart)
+	local sourcePos = sourcePart.Position
+	local targetPos = targetPart.Position
+	local direction = (targetPos - sourcePos)
+	local horizDirection = Vector3.new(direction.X, 0, direction.Z)
+	local horizMagnitude = horizDirection.Magnitude
+	if horizMagnitude < 0.001 then
+		return
+	end
+	horizDirection = horizDirection.Unit
+
+	local yaw = math.atan2(-horizDirection.X, -horizDirection.Z)
+
+	sourcePart.CFrame = CFrame.new(sourcePos) * CFrame.Angles(0, yaw, 0)
+end
+
+function ESP(target : Model?, on : boolean)
+	if on then
+		local highlight = Instance.new("Highlight")
+		highlight.FillColor = Color3.new(1,0,0)
+		highlight.OutlineColor = Color3.new(0,0,0)
+		highlight.OutlineTransparency = 0.6
+		highlight.Adornee = target:FindFirstChild("HumanoidRootPart")
+		highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+
+		highlight.Name = "HRP"
+
+		target:FindFirstChild("HumanoidRootPart").Transparency = 0.3
+		target:FindFirstChild("Torso").Transparency = 0.5
+
+        target:FindFirstChild("HumanoidRootPart").Color = Color3.new(255,0,0)
+
+		highlight.Parent = target:FindFirstChild("HumanoidRootPart")
+	else
+
+		if target then
+			if target:FindFirstChild("HumanoidRootPart"):FindFirstChild("HRP") then
+
+				target:FindFirstChild("HumanoidRootPart").Transparency = 1
+				target:FindFirstChild("Torso").Transparency = 0
+
+				target:FindFirstChild("HumanoidRootPart"):FindFirstChild("HRP"):Destroy()
+
+			end
+		end
+
+	end
+end
+
+local function getClosestRig()
+	local localCharacter = player.Character
+	if not localCharacter or not localCharacter:FindFirstChild("HumanoidRootPart") then
+		return nil
+	end
+
+	local localPosition = localCharacter.HumanoidRootPart.Position
+	local closestRig = nil
+	local closestDistance = math.huge
+
+	for _, model in ipairs(workspace:GetDescendants()) do
+		if model:IsA("Model") and model ~= localCharacter then
+			local humanoid = model:FindFirstChildOfClass("Humanoid")
+			local rootPart = model:FindFirstChild("HumanoidRootPart")
+			if humanoid and rootPart then
+				local distance = (rootPart.Position - localPosition).Magnitude
+				if distance < closestDistance then
+					closestDistance = distance
+					closestRig = model
+					break
+				end
+			end
+		end
+	end
+	return closestRig.Name
+end
+
+local lockOnConnection = nil
+
+local function ToggleLockOn(on: boolean)
+	local target = workspace.Live:FindFirstChild(CurrentTarget.Value)
+
+	if on then
+		if lockOnConnection then
+			lockOnConnection:Disconnect()
+			lockOnConnection = nil
+		end
+
+		if target then
+			local targetHRP = target:FindFirstChild("HumanoidRootPart")
+			local playerHRP = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+
+			if targetHRP and playerHRP then
+				lockOnConnection = RunService.RenderStepped:Connect(function()
+					makePartLookAt(playerHRP,targetHRP)
+				end)
+			end
+		end
+	else
+		if lockOnConnection then
+			lockOnConnection:Disconnect()
+			lockOnConnection = nil
+		end
+	end
+end
+
+
+local lastTarget
+
+UserInputService.InputBegan:Connect(function(input)
+	if input.KeyCode == Enum.KeyCode.L then
+		local target = getClosestRig()
+		if target then
+			for _, obj in pairs(workspace:GetDescendants()) do
+				if obj:IsA("Model") and obj:FindFirstChild("Humanoid") and target:IsDescendantOf(obj) and obj ~= player.Character and obj.Name ~= player:FindFirstChild("Target").Value then
+					lastTarget = CurrentTarget.Value
+					CurrentTarget.Value = obj.Name
+					ESP(workspace.Live:FindFirstChild(CurrentTarget.Value),true)
+
+					if lastTarget ~= CurrentTarget.Value then
+						ESP(workspace.Live:FindFirstChild(lastTarget),false)
+					end
+					break
+				elseif obj:IsA("Model") and obj:FindFirstChild("Humanoid") and target:IsDescendantOf(obj) and obj ~= player.Character and obj.Name == player:FindFirstChild("Target").Value then
+					lastTarget = CurrentTarget.Value
+					CurrentTarget.Value = "NoOne"
+					
+					ESP(workspace.Live:FindFirstChild(lastTarget),false)
+				end
+			end
+		end
+	end
+end)
+
+local mouse = player:GetMouse()
+
+UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)
+	if not gameProcessedEvent and input.UserInputType == Enum.UserInputType.MouseButton2 then
+		local target = mouse.Target
+		if target then
+			for _, obj in pairs(workspace:GetDescendants()) do
+				if obj:IsA("Model") and obj:FindFirstChild("Humanoid") and target:IsDescendantOf(obj) and obj ~= player.Character and obj.Name ~= player:FindFirstChild("Target").Value then
+					lastTarget = CurrentTarget.Value
+					CurrentTarget.Value = obj.Name
+					ESP(workspace.Live:FindFirstChild(CurrentTarget.Value),true)
+
+					if lastTarget ~= CurrentTarget.Value then
+						ESP(workspace.Live:FindFirstChild(lastTarget),false)
+					end
+					break
+				elseif obj:IsA("Model") and obj:FindFirstChild("Humanoid") and target:IsDescendantOf(obj) and obj ~= player.Character and obj.Name == player:FindFirstChild("Target").Value then
+					lastTarget = CurrentTarget.Value
+					CurrentTarget.Value = "NoOne"
+					
+					ESP(workspace.Live:FindFirstChild(lastTarget),false)
+				end
+			end
+		end
+	end
+end)
+
+workspace.Live.ChildAdded:Connect(function(child)
+	if child.Name == CurrentTarget.Name then
+		if lockOn then
+            ToggleLockOn(false)
+            task.wait(0.5)
+            ToggleLockOn(true)
+        end
+	end
+end)
+
+UserInputService.InputBegan:Connect(function(inp,gpe)
+	if gpe then return end
+	if CurrentTarget == "NoOne" then return end
+
+	if inp.KeyCode == Enum.KeyCode.Y then
+		lockOn = not lockOn
+		ToggleLockOn(lockOn)
+	end
+end)
+
+
+
+function frontDash()
+	local args = {
+		{
+			Dash = Enum.KeyCode.W,
+			Key = Enum.KeyCode.Q,
+			Goal = "KeyPress"
+		}
+	}
+	
+	if game:GetService("Players").LocalPlayer.Character:FindFirstChild("Communicate") then
+		game:GetService("Players").LocalPlayer.Character:WaitForChild("Communicate"):FireServer(unpack(args))
+	else
+		warn("Currently Testing In A Testing Place!")
+	end
+end
+
+
+function slashScreen(rep : number)
+	for i = 1, rep do
+		local randomRotation = math.random(-180, 180)
+		local randomUDIM2 = UDim2.new(0, math.random(600, 900), 0, math.random(600, 900))
+
+		local clon = Config.SlashImage:Clone()
+		local soun = Config.Slash:Clone()
+
+		clon.Parent = Father.Slashes
+		clon.Size = UDim2.new(0,0,0,0)
+		task.wait(0.1)
+
+		TweenService:Create(clon,TweenInfo.new(0.1),{Size = randomUDIM2, Rotation = randomRotation}):Play()
+
+		soun.Parent = Father.Slashes
+		soun:Play()
+		game.Debris:AddItem(clon,1.1)
+		game.Debris:AddItem(soun,0.8)
+
+		task.wait(0.1)
+
+		TweenService:Create(clon,TweenInfo.new(0.3),{ImageTransparency = 1}):Play()
+	end
+end
+
+function Lethal()
+    print("AHHHH SO HOT ( Fucking Idiot Lethal Tech Is Disabled)")
+end
+
+function UppercutExtender()
+	print("AHHHH SO HOT ( Fucking Idiot Uppercut Tech Is Disabled)")
+end
+
+function Twisted()
+
+	frontDash()
+
+	local One = createDirPart(workspace.Direction:FindFirstChild("Twisted"))
+	local Two = createDirPart(workspace.Direction:FindFirstChild("Twisted"))
+	local Three = createDirPart(workspace.Direction:FindFirstChild("Twisted"))
+	
+	local dih = Instance.new("Folder")
+	
+	for i, d in pairs(One.Parent:GetChildren()) do
+		dih.Name = i - 2
+	end
+	
+	dih.Parent = One.Parent
+	
+	One.Parent = dih
+	Two.Parent = dih
+	Three.Parent = dih
+	
+	local hrp = char:FindFirstChild("HumanoidRootPart") or newMan:FindFirstChild("HumanoidRootPart")
+	
+	local hum = char:FindFirstChildOfClass("Humanoid") or newMan:FindFirstChildOfClass("Humanoid")
+
+	if lockOn then
+		ToggleLockOn(false)
+	end
+	
+	One.CFrame = hrp.CFrame * CFrame.new(6, 0, 1)
+	Two.CFrame = hrp.CFrame * CFrame.new(8, 0, -3)
+	Three.CFrame = hrp.CFrame * CFrame.new(0, 0, -11)
+	
+	hum.AutoRotate = false
+
+	makePartLookAt(hrp,One)
+
+	task.wait(0.1)
+
+	makePartLookAt(hrp,Two)
+
+	task.wait(0.12)
+
+	makePartLookAt(hrp,Three)
+
+	task.wait(0.4)
+
+	hum.AutoRotate = true
+
+	if lockOn then
+		ToggleLockOn(true)
+	end
+	
+	task.wait(0.8)
+	
+	dih:Destroy()
+
+end
+
+function createTechGUI(TN : string)
+
+	local count = 1
+	for _, child in pairs(Father.Main.Holder:GetChildren()) do
+		if child:IsA("ImageLabel") and string.match(child.Name, "^Tech%d*$") then
+			count = count + 1
+		end
+	end
+
+	local Concept = Config.Tech:Clone()
+	Concept.Parent = Father.Main.Holder
+
+	local Key = Concept.Key.Value
+
+	local TechName = Concept.TechName
+	TechName.TextScaled = true
+
+	local Edit = TechName.Edit
+
+	if count == 1 then
+		Concept.Name = "Tech1"
+	else
+		Concept.Name = "Tech"..tostring(count)
+	end
+
+	if TN == "Lethal" then
+		Key = "R"
+		TechName.Text = "Instant Lethal DISABLED"
+
+		UserInputService.InputBegan:Connect(function(inp,gpe)
+			if not gpe then
+				if inp.KeyCode == Enum.KeyCode[Key] then
+					Lethal()
+				end
+			end
+		end)
+
+	elseif TN == "Twisted" then
+		Key = "T"
+		TechName.Text = "Instant Twisted"
+
+		UserInputService.InputBegan:Connect(function(inp, gpe)
+			if not gpe then
+				if inp.KeyCode == Enum.KeyCode[Key] then
+					Twisted()
+				end
+			end
+		end)
+	elseif TN == "Oreo" then
+		Key = "E"
+		TechName.Text = "Uppercut Extender DISABLED"
+		UserInputService.InputBegan:Connect(function(inp, gpe)
+			if not gpe then
+				if inp.KeyCode == Enum.KeyCode[Key] then
+					UppercutExtender()
+				end
+			end
+		end)
+
+	end
+
+	local Textbox = Concept.TechName.Key
+
+	Textbox.Text = Key
+
+	Textbox.PlaceholderText = "..."
+
+	Config:SetAttribute(TN,Key)
+
+	Textbox.FocusLost:Connect(function(enter)
+
+		Key = Textbox.Text
+		Textbox.TextEditable = false
+
+		if enter then
+			for index, attribute in pairs(Config:GetAttributes()) do
+				if attribute == Textbox.Text and index ~= TN then
+					local notif = Config.Notif:Clone()
+
+					if not Father:FindFirstChild("Notifs"):FindFirstChild("Notif") then
+						notif.Parent = Father:FindFirstChild("Notifs")
+						notif.Text = "THE ".. Textbox.Text .. " KEY IS ALREADY BEING USED OR DOESNT EXIST"
+
+						Textbox.Text = "?"
+						Textbox.TextEditable = true
+
+						Config:SetAttribute(TN,"nil")
+
+						local er = Config.Error:Clone()
+						er.Parent = Father:FindFirstChild("Notifs")
+						er:Play()
+
+						game.Debris:AddItem(notif,1)
+						game.Debris:AddItem(er,er.TimeLength + 0.1)
+
+						task.wait(0.5)
+
+						TweenService:Create(notif,TweenInfo.new(0.5),{TextTransparency = 1}):Play()
+
+					end
+				end
+			end
+		end
+	end)
+
+	Edit.MouseButton1Click:Connect(function()
+		Textbox.TextEditable = true
+	end)
+
+end
+
+createTechGUI("Lethal")
+createTechGUI("Twisted")
+createTechGUI("Oreo")
+
+for i, ui in GUI:GetDescendants() do
+	if ui:IsA("ImageLabel") then
+		ui.ImageTransparency = 1
+		ui.BackgroundTransparency =1
+	elseif ui:IsA("ImageButton") then
+		ui.ImageTransparency = 1
+		ui.BackgroundTransparency = 1
+	elseif ui:IsA("TextLabel") then
+		ui.TextTransparency = 1
+		ui.BackgroundTransparency = 1
+		ui.TextStrokeTransparency = 1
+	elseif ui:IsA("UIStroke") then
+		ui.Transparency = 1
+	elseif ui:IsA("TextBox") then
+		ui.Visible = false
+		ui.TextTransparency = 1
+		ui.BackgroundTransparency = 1
+		ui.TextStrokeTransparency = 1
+	elseif ui:IsA("TextButton") then
+		ui.TextTransparency = 1
+		ui.BackgroundTransparency = 1
+		ui.TextStrokeTransparency = 1
+	end
+end
+
+-- // WELCOME MESSAGE
+local TempMessage = player.PlayerGui.Temp.Welcome
+TempMessage.Position = UDim2.new(0.475,0,1.5,0)
+
+local messageUp = TweenService:Create(TempMessage,TweenInfo.new(1.3,Enum.EasingStyle.Sine,Enum.EasingDirection.In),{Position = UDim2.new(0.483,0,0.44,0) })
+messageUp:Play()
+
+messageUp.Completed:Wait()
+
+task.wait(0.2)
+
+local messageLeft = TweenService:Create(TempMessage,TweenInfo.new(0.8,Enum.EasingStyle.Sine,Enum.EasingDirection.In),{Position = UDim2.new(0.386,0,0.44,0)})
+messageLeft:Play()
+messageLeft.Completed:Wait()
+
+task.wait(0.2)
+
+TempMessage.AnchorPoint = Vector2.new(0.5,0.5)
+TempMessage.Position = UDim2.new(0.402, 0,0.44, 0)
+
+local messageOpen = TweenService:Create(TempMessage,TweenInfo.new(0.8,Enum.EasingStyle.Sine,Enum.EasingDirection.In),{Size = UDim2.new(0,349,0,50),Position = UDim2.new(0.5,0,0.44,0)})
+messageOpen:Play()
+messageOpen.Completed:Wait()
+
+task.wait(0.4)
+
+TempMessage.TextTransparency = 0
+
+local function typewriterEffect(textObject, fullText, speed)
+	for i = 1, #fullText do
+		textObject.Text = string.sub(fullText, 1, i)
+		local talkSound = Config.Talk:Clone()
+		talkSound.Parent = player.PlayerGui
+		talkSound:Play()
+
+		game.Debris:AddItem(talkSound,talkSound.TimeLength + 0.1)
+
+		task.wait(speed)
+		if i == #fullText then
+			break
+		end
+	end
+end
+
+typewriterEffect(TempMessage, welcomeText, 0.05)
+
+task.wait(0.05 * #welcomeText)
+
+task.wait(0.1)
+
+TweenService:Create(TempMessage,TweenInfo.new(1),{TextTransparency = 1}):Play()
+TweenService:Create(TempMessage,TweenInfo.new(1),{BackgroundTransparency = 1}):Play()
+TweenService:Create(TempMessage.UIStroke,TweenInfo.new(1),{Transparency = 1}):Play()
+
+task.wait(1.7)
+
+TempMessage:Destroy()
+
+for i, ui in GUI:GetDescendants() do
+	if ui:IsA("ImageLabel") then
+		TweenService:Create(ui,TweenInfo.new(1),{ImageTransparency = 0}):Play()
+	elseif ui:IsA("ImageButton") then
+		if ui.Name == "Close" then
+			TweenService:Create(ui,TweenInfo.new(1),{ImageTransparency = 0,BackgroundTransparency = 0}):Play()
+		else
+			TweenService:Create(ui,TweenInfo.new(1),{ImageTransparency = 0}):Play()
+		end	
+	elseif ui:IsA("TextLabel") then
+		if ui.Name == "Soon" or ui.Name == "Text" then
+			TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 0,TextStrokeTransparency = 0}):Play()
+		else
+			TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 0}):Play()
+		end
+	elseif ui:IsA("UIStroke") then
+		if ui.Name == "C" then
+			TweenService:Create(ui,TweenInfo.new(1),{Transparency = 0.2}):Play()
+		else
+			TweenService:Create(ui,TweenInfo.new(1),{Transparency = 0.7}):Play()
+		end
+	elseif ui:IsA("TextBox") then
+		ui.Visible = true
+		TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 0}):Play()
+	elseif ui:IsA("TextButton") then
+		TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 0}):Play()
+	end
+end
+
+task.wait(1)
+
+Open = true
+
+CloseButton.Activated:Connect(function()
+	if Open == true then
+		print("clicked close")
+		slashScreen(3)
+
+		task.wait(1)
+
+		for i, ui in GUI:GetDescendants() do
+			if ui:IsA("ImageLabel") then
+				TweenService:Create(ui,TweenInfo.new(1),{ImageTransparency = 1}):Play()
+			elseif ui:IsA("ImageButton") then
+				if ui.Name == "Close" then
+					TweenService:Create(ui,TweenInfo.new(1),{ImageTransparency = 1,BackgroundTransparency = 1}):Play()
+				else
+					TweenService:Create(ui,TweenInfo.new(1),{ImageTransparency = 1}):Play()
+				end	
+			elseif ui:IsA("TextLabel") then
+				if ui.Name == "Soon" or ui.Name == "Text" then
+					TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 1,TextStrokeTransparency = 1}):Play()
+				else
+					TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 1}):Play()
+				end
+			elseif ui:IsA("UIStroke") then
+				if ui.Name == "C" then
+					TweenService:Create(ui,TweenInfo.new(1),{Transparency = 1}):Play()
+				else
+					TweenService:Create(ui,TweenInfo.new(1),{Transparency =1}):Play()
+				end
+			elseif ui:IsA("TextBox") then
+				TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 1}):Play()
+				task.delay(1,function()
+					ui.Visible = false
+				end)
+			elseif ui:IsA("TextButton") then
+				TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 1}):Play()
+			end
+		end
+		Open = false
+	end	
+end)
+
+UserInputService.InputBegan:Connect(function(inp,gpe)
+	if not gpe and not Open then
+		if inp.KeyCode == Enum.KeyCode.P then
+			for i, ui in GUI:GetDescendants() do
+				if ui:IsA("ImageLabel") then
+					TweenService:Create(ui,TweenInfo.new(1),{ImageTransparency = 0}):Play()
+				elseif ui:IsA("ImageButton") then
+					if ui.Name == "Close" then
+						TweenService:Create(ui,TweenInfo.new(1),{ImageTransparency = 0,BackgroundTransparency = 0}):Play()
+					else
+						TweenService:Create(ui,TweenInfo.new(1),{ImageTransparency = 0}):Play()
+					end	
+				elseif ui:IsA("TextLabel") then
+					if ui.Name == "Soon" or ui.Name == "Text" then
+						TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 0,TextStrokeTransparency = 0}):Play()
+					else
+						TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 0}):Play()
+					end
+				elseif ui:IsA("UIStroke") then
+					if ui.Name == "C" then
+						TweenService:Create(ui,TweenInfo.new(1),{Transparency = 0.2}):Play()
+					else
+						TweenService:Create(ui,TweenInfo.new(1),{Transparency = 0.7}):Play()
+					end
+				elseif ui:IsA("TextBox") then
+					ui.Visible = true
+					TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 0}):Play()
+				elseif ui:IsA("TextButton") then
+					TweenService:Create(ui,TweenInfo.new(1),{TextTransparency = 0}):Play()
+				end
+			end
+			Open = true
+		end
+	end
+end)
+
+local TextLabel = Instance.new("TextLabel")
+local TextLabel_2 = Instance.new("TextLabel")
+
+--Properties:
+
+TextLabel.Name = ":"
+TextLabel.Parent = player.PlayerGui.Temp
+TextLabel.AnchorPoint = Vector2.new(1, 0.5)
+TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.BackgroundTransparency = 1.000
+TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.BorderSizePixel = 0
+TextLabel.Position = UDim2.new(0.999839187, 0, 0.939240932, 0)
+TextLabel.Size = UDim2.new(0, 370, 0, 27)
+TextLabel.FontFace = Font.fromId(1241352401)
+TextLabel.Text = "Press On RMB While Ur Mouse Is On Top Of A Character To Lock On Them"
+TextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel.TextScaled = true
+TextLabel.TextSize = 14.000
+TextLabel.TextWrapped = true
+
+TextLabel_2.Name = "."
+TextLabel_2.Parent = TextLabel
+TextLabel_2.AnchorPoint = Vector2.new(0.5, 0)
+TextLabel_2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel_2.BackgroundTransparency = 1.000
+TextLabel_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel_2.BorderSizePixel = 0
+TextLabel_2.Position = UDim2.new(0.49933061, 0, 0.772096992, 0)
+TextLabel_2.Size = UDim2.new(0, 223, 0, 27)
+TextLabel_2.FontFace = Font.fromId(1241352401)
+TextLabel_2.Text = "Press L To Lock On The Closest Character"
+TextLabel_2.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextLabel_2.TextScaled = true
+TextLabel_2.TextSize = 14.000
+TextLabel_2.TextWrapped = true
